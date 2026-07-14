@@ -1,0 +1,70 @@
+{
+    "best_model_name": "Random Forest",
+    "metrics": {
+        "Logistic Regression": {
+            "Accuracy": 0.962,
+            "Precision": 0.9525547445255474,
+            "Recall": 0.9775280898876404,
+            "F1-Score": 0.9648798521256932,
+            "ROC-AUC": 0.9961582356817926,
+            "CV-F1-Mean": 0.9670702652428631,
+            "CV-F1-Std": 0.01200008261664594
+        },
+        "Decision Tree": {
+            "Accuracy": 0.956,
+            "Precision": 0.9487179487179487,
+            "Recall": 0.9700374531835206,
+            "F1-Score": 0.9592592592592593,
+            "ROC-AUC": 0.9728504605294884,
+            "CV-F1-Mean": 0.9604938964264159,
+            "CV-F1-Std": 0.006362546087861912
+        },
+        "Random Forest": {
+            "Accuracy": 0.972,
+            "Precision": 0.9633699633699634,
+            "Recall": 0.9850187265917603,
+            "F1-Score": 0.9740740740740741,
+            "ROC-AUC": 0.9955956342125991,
+            "CV-F1-Mean": 0.9657837476279999,
+            "CV-F1-Std": 0.009283762575294091
+        },
+        "XGBoost": {
+            "Accuracy": 0.966,
+            "Precision": 0.9595588235294118,
+            "Recall": 0.9775280898876404,
+            "F1-Score": 0.9684601113172542,
+            "ROC-AUC": 0.99638327626947,
+            "CV-F1-Mean": 0.9665185690489322,
+            "CV-F1-Std": 0.007972522931719213
+        }
+    },
+    "feature_names": [
+        "Age",
+        "Employment_Duration_Years",
+        "Annual_Income",
+        "Loan_Amount",
+        "Existing_Debt",
+        "Credit_Score",
+        "Credit_Inquiries",
+        "Debt_to_Income_Ratio",
+        "Loan_to_Income_Ratio",
+        "Risk_Score",
+        "Gender_Female",
+        "Gender_Male",
+        "Marital_Status_Divorced",
+        "Marital_Status_Married",
+        "Marital_Status_Single",
+        "Marital_Status_Widowed",
+        "Education_Level_Doctorate",
+        "Education_Level_Graduate",
+        "Education_Level_High School",
+        "Education_Level_Postgraduate",
+        "Employment_Type_Retired",
+        "Employment_Type_Salaried",
+        "Employment_Type_Self-Employed",
+        "Employment_Type_Unemployed",
+        "Payment_History_Status_Delayed",
+        "Payment_History_Status_On-time",
+        "Credit_History"
+    ]
+}

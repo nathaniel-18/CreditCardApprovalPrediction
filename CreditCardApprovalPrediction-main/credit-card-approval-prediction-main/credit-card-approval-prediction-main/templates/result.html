@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% block title %}Prediction Result | CredAI Pulse{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        
+        <div class="glass-card text-center mb-4 py-5">
+            <!-- Animated SVG Gauge -->
+            <div class="gauge-container mb-4">
+                <svg class="gauge-svg" width="180" height="180" viewBox="0 0 180 180">
+                    <defs>
+                        <!-- Gradients for the Gauge fill -->
+                        <linearGradient id="gradient-approved" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#059669" />
+                            <stop offset="100%" stop-color="#10b981" />
+                        </linearGradient>
+                        <linearGradient id="gradient-rejected" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#dc2626" />
+                            <stop offset="100%" stop-color="#ef4444" />
+                        </linearGradient>
+                    </defs>
+                    <circle class="gauge-bg" cx="90" cy="90" r="80" />
+                    <circle id="gauge-fill" 
+                            class="gauge-fill {% if result.status == 'Approved' %}gauge-fill-approved{% else %}gauge-fill-rejected{% endif %}" 
+                            cx="90" cy="90" r="80" 
+                            data-probability="{{ result.probability }}"/>
+                </svg>
+                <div class="gauge-value">
+                    {{ (result.probability * 100) | int }}%
+                    <span class="gauge-label">Probability</span>
+                </div>
+            </div>
+
+            <!-- Verdict Card -->
+            <div class="px-4">
+                <h2 class="display-6 mb-3">Application Verdict: 
+                    <span class="{% if result.status == 'Approved' %}text-success{% else %}text-danger{% endif %} fw-bold">
+                        {{ result.status | upper }}
+                    </span>
+                </h2>
+                
+                <div class="d-flex justify-content-center gap-3 mb-4">
+                    <span class="badge bg-secondary px-3 py-2">
+                        <i class="fa-solid fa-gauge-high me-1"></i> Confidence: <strong>{{ result.confidence }}</strong>
+                    </span>
+                    <span class="badge bg-secondary px-3 py-2">
+                        <i class="fa-solid fa-server me-1"></i> Engine: <strong>{{ result.inference_source }}</strong>
+                    </span>
+                </div>
+                
+                <p class="text-secondary lead max-width-md mx-auto">
+                    {% if result.status == 'Approved' %}
+                    The applicant's financial indicators indicate a strong capacity to manage credit responsibilities. This application meets compliance criteria for automated processing.
+                    {% else %}
+                    The applicant's financial indicators represent a higher risk profile. We recommend manual review or rejection in accordance with standard risk-mitigation policy.
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+
+        <!-- Explainability Factors -->
+        <div class="glass-card mb-4">
+            <h4 class="mb-3"><i class="fa-solid fa-brain me-2 text-primary"></i>Decision Explanations & Risk Factors</h4>
+            <p class="text-secondary mb-4" style="font-size: 0.95rem;">
+                The machine learning model evaluated the applicant parameters. Below are the key contributing factors identified in the evaluation process:
+            </p>
+            
+            <ul class="explanation-list mb-0">
+                {% if result.explanations %}
+                    {% for explanation in result.explanations %}
+                        {% set factor_type = 'item-note' %}
+                        {% if 'CRITICAL' in explanation %}
+                            {% set factor_type = 'item-critical' %}
+                        {% elif 'WARNING' in explanation %}
+                            {% set factor_type = 'item-warning' %}
+                        {% elif 'GOOD' in explanation or 'EXCELLENT' in explanation %}
+                            {% set factor_type = 'item-good' %}
+                        {% endif %}
+                        <li class="explanation-item {{ factor_type }}">
+                            {{ explanation.replace('CRITICAL: ', '').replace('WARNING: ', '').replace('GOOD: ', '').replace('EXCELLENT: ', '').replace('NOTE: ', '') }}
+                        </li>
+                    {% endfor %}
+                {% else %}
+                    <li class="explanation-item item-note">
+                        Standard risk variables fell within baseline parameter limits. No outlier flags detected.
+                    </li>
+                {% endif %}
+            </ul>
+        </div>
+
+        <!-- Navigation Actions -->
+        <div class="text-center d-flex justify-content-center gap-3">
+            <a href="{{ url_for('apply') }}" class="btn btn-primary btn-lg">
+                <i class="fa-solid fa-rotate-left me-2"></i>Evaluate New Applicant
+            </a>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary btn-lg">
+                <i class="fa-solid fa-chart-line me-2"></i>Back to Dashboard
+            </a>
+        </div>
+        
+    </div>
+</div>
+{% endblock %}
